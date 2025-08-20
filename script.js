@@ -240,6 +240,73 @@ function createConstellation() {
     }
 }
 
+// إنشاء الفقاعات المتحركة
+function createBubbles() {
+    const container = document.getElementById('bubblesContainer');
+    
+    // إنشاء فقاعات مستمرة
+    setInterval(() => {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        
+        // أحجام مختلفة للفقاعات
+        const sizes = ['bubble-small', 'bubble-medium', 'bubble-large', 'bubble-extra-large'];
+        const colors = ['', 'bubble-blue', 'bubble-cyan', 'bubble-purple'];
+        
+        const randomSize = sizes[Math.floor(Math.random() * sizes.length)];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        bubble.classList.add(randomSize);
+        if (randomColor) bubble.classList.add(randomColor);
+        
+        // موقع عشوائي أفقياً
+        bubble.style.left = Math.random() * 100 + '%';
+        
+        // سرعة عشوائية
+        const duration = Math.random() * 4 + 6; // 6-10 ثواني
+        bubble.style.animationDuration = duration + 's';
+        
+        // تأخير عشوائي
+        bubble.style.animationDelay = Math.random() * 2 + 's';
+        
+        container.appendChild(bubble);
+        
+        // إزالة الفقاعة بعد انتهاء الحركة
+        setTimeout(() => {
+            if (bubble.parentNode) {
+                bubble.remove();
+            }
+        }, (duration + 2) * 1000);
+    }, 300); // فقاعة جديدة كل 300ms
+}
+
+// تأثير تغيير لون الخلفية عند السكرول
+function handleScrollBackground() {
+    const body = document.body;
+    const scrollPosition = window.scrollY;
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    
+    // حساب نسبة السكرول
+    const scrollPercentage = scrollPosition / (documentHeight - windowHeight);
+    
+    // إزالة جميع فئات السكرول
+    body.classList.remove('scrolled-light', 'scrolled-medium', 'scrolled-dark', 'scrolled-darker', 'scrolled-darkest');
+    
+    // إضافة الفئة المناسبة حسب نسبة السكرول
+    if (scrollPercentage > 0.8) {
+        body.classList.add('scrolled-darkest');
+    } else if (scrollPercentage > 0.6) {
+        body.classList.add('scrolled-darker');
+    } else if (scrollPercentage > 0.4) {
+        body.classList.add('scrolled-dark');
+    } else if (scrollPercentage > 0.2) {
+        body.classList.add('scrolled-medium');
+    } else if (scrollPercentage > 0.1) {
+        body.classList.add('scrolled-light');
+    }
+}
+
 // وظائف التنقل للجوال
 function initMobileNavigation() {
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -303,48 +370,171 @@ function initMobileNavigation() {
     });
 }
 
+// تأثيرات إضافية للفقاعات
+function createSpecialBubbles() {
+    const container = document.getElementById('bubblesContainer');
+    
+    // فقاعات كبيرة نادرة
+    setInterval(() => {
+        if (Math.random() < 0.3) { // 30% احتمال
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble bubble-extra-large';
+            
+            const colors = ['bubble-blue', 'bubble-cyan', 'bubble-purple'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            bubble.classList.add(randomColor);
+            
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = (Math.random() * 3 + 12) + 's'; // 12-15 ثانية
+            bubble.style.opacity = '0.6';
+            
+            container.appendChild(bubble);
+            
+            setTimeout(() => {
+                if (bubble.parentNode) {
+                    bubble.remove();
+                }
+            }, 17000);
+        }
+    }, 2000);
+}
+
+// إنشاء جسيمات متحركة جميلة
+function createFloatingParticles() {
+    const container = document.getElementById('bubblesContainer');
+    
+    // إنشاء جسيمات مستمرة
+    setInterval(() => {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // أنواع مختلفة من الجسيمات
+        const types = ['particle-star', 'particle-diamond', 'particle-circle', 'particle-glow'];
+        const colors = ['particle-blue', 'particle-cyan', 'particle-purple', 'particle-gold', 'particle-pink'];
+        
+        const randomType = types[Math.floor(Math.random() * types.length)];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        particle.classList.add(randomType, randomColor);
+        
+        // موقع عشوائي
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        
+        // حركة عشوائية
+        const duration = Math.random() * 8 + 5; // 5-13 ثواني
+        particle.style.animationDuration = duration + 's';
+        
+        // تأخير عشوائي
+        particle.style.animationDelay = Math.random() * 3 + 's';
+        
+        container.appendChild(particle);
+        
+        // إزالة الجسيم بعد انتهاء الحركة
+        setTimeout(() => {
+            if (particle.parentNode) {
+                particle.remove();
+            }
+        }, (duration + 3) * 1000);
+    }, 200); // جسيم جديد كل 200ms
+}
+
+// تأثير الموجات الضوئية
+function createLightWaves() {
+    const container = document.getElementById('bubblesContainer');
+    
+    setInterval(() => {
+        if (Math.random() < 0.4) { // 40% احتمال
+            const wave = document.createElement('div');
+            wave.className = 'light-wave';
+            
+            // موقع عشوائي
+            wave.style.left = Math.random() * 100 + '%';
+            wave.style.top = Math.random() * 100 + '%';
+            
+            // حجم عشوائي
+            const size = Math.random() * 200 + 100;
+            wave.style.width = size + 'px';
+            wave.style.height = size + 'px';
+            
+            container.appendChild(wave);
+            
+            // إزالة الموجة بعد انتهاء الحركة
+            setTimeout(() => {
+                if (wave.parentNode) {
+                    wave.remove();
+                }
+            }, 4000);
+        }
+    }, 1500);
+}
+
+// تأثير النجوم المتساقطة المحسن
+function createEnhancedShootingStars() {
+    setInterval(() => {
+        if (Math.random() < 0.3) { // 30% احتمال
+            const star = document.createElement('div');
+            star.className = 'shooting-star-enhanced';
+            
+            // موقع البداية عشوائي
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 50 + '%';
+            
+            // اتجاه عشوائي
+            const angle = Math.random() * 60 + 15; // 15-75 درجة
+            star.style.transform = `rotate(${angle}deg)`;
+            
+            document.body.appendChild(star);
+            
+            // إزالة النجم بعد انتهاء الحركة
+            setTimeout(() => {
+                if (star.parentNode) {
+                    star.remove();
+                }
+            }, 3000);
+        }
+    }, 2000);
+}
+
 // تشغيل الوظائف عند تحميل الصفحة
 window.addEventListener('load', () => {
-    createRealisticStars();
     initMobileNavigation();
+    createFloatingParticles(); // استبدال createBubbles
+    createLightWaves();
+    createEnhancedShootingStars();
     
-    // إنشاء كوكبات نجوم
-    for (let i = 0; i < 3; i++) {
-        setTimeout(() => createConstellation(), i * 2000);
-    }
+    // إضافة مستمع السكرول
+    window.addEventListener('scroll', handleScrollBackground);
     
-    // نجوم ساقطة كل 4-8 ثواني
-    function scheduleNextShootingStar() {
-        const delay = Math.random() * 4000 + 4000; // 4-8 ثواني
-        setTimeout(() => {
-            createRealisticShootingStar();
-            scheduleNextShootingStar();
-        }, delay);
-    }
-    scheduleNextShootingStar();
-    
-    // تحديث النجوم كل 15 ثانية
-    setInterval(() => {
-        const dynamicStars = document.querySelectorAll('.bright-star, .constellation-star');
-        dynamicStars.forEach(star => {
-            if (Math.random() < 0.3) { // 30% احتمال تحديث موقع النجم
-                star.style.left = Math.random() * window.innerWidth + 'px';
-                star.style.top = Math.random() * window.innerHeight + 'px';
+    // تحديث الجسيمات عند تغيير حجم النافذة
+    window.addEventListener('resize', () => {
+        const particles = document.querySelectorAll('.particle');
+        particles.forEach(particle => {
+            if (Math.random() < 0.15) { // 15% احتمال إعادة تموضع
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
             }
         });
-    }, 15000);
+    });
 });
 
-// تحديث النجوم عند تغيير حجم النافذة
-window.addEventListener('resize', () => {
-    const allDynamicStars = document.querySelectorAll('.bright-star, .constellation-star');
-    allDynamicStars.forEach(star => star.remove());
-    createRealisticStars();
+// تأثير السكرول السلس للروابط
+document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('a[href^="#"]');
     
-    // إعادة إنشاء الكوكبات
-    setTimeout(() => {
-        for (let i = 0; i < 3; i++) {
-            setTimeout(() => createConstellation(), i * 1000);
-        }
-    }, 500);
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            const targetId = link.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
 });
